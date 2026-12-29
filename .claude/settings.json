@@ -2,5 +2,20 @@
   "permissions": {
     "allow": [],
     "deny": []
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(gh pr create *)",
+            "command": "in=$(tr -d '\\r\\n'); case $in in *'gh pr create'*) ;; *) exit 0 ;; esac; res=$(printf '%s' \"$in\" | sed 's/.*\"tool_response\"://'); case $res in *'already exists'*|*'create failed'*) exit 0 ;; esac; urls=$(printf '%s' \"$res\" | grep -oE '\"stdout\" *: *\"([^\"\\\\]|\\\\.)*\"' | grep -oE 'https://[A-Za-z0-9./_-]+/pull/[0-9]+' | sort -u | tr '\\n' ' '); [ -n \"$urls\" ] || exit 0; printf '{\"hookSpecificOutput\":{\"hookEventName\":\"PostToolUse\",\"additionalContext\":\"Pull request created: %s- Before you finish, run the apply-guidelines skill from the repository of that pull request on its full diff. Commit and push fixes for issues in scope to its branch. Report the rest in chat and do not post review comments on the pull request.\"}}\\n' \"$urls\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   }
 }
