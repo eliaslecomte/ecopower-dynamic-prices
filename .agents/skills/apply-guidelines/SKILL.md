@@ -35,9 +35,10 @@ Skip items the change does not touch.
 
 ## Checks
 
-Confirm that the checks relevant to the change passed: the hassfest workflow
-on the pull request. There are no tests, so say which calculations or screens
-you checked by hand.
+Confirm that the checks relevant to the change passed: the HACS and hassfest
+workflows on the pull request. GitHub pauses the scheduled hassfest workflow
+after inactivity, so confirm that it ran. There are no tests, so say which
+calculations or screens you checked by hand.
 
 ## Report
 
