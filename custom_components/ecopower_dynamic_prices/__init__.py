@@ -16,10 +16,12 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from .calculations import (
     CostParameters,
     calculate_all_prices,
+    tariff_updates,
 )
 from .const import (
     CONF_SOURCE_ENTITY,
     CONF_SOURCE_TYPE,
+    CONF_TARIFF_YEAR,
     DOMAIN,
     NUMBER_ENTITIES,
 )
@@ -64,6 +66,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     # Set up platforms
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    # Restored numbers can override the original setup options.
+    if entry.data.get(CONF_TARIFF_YEAR, 2026) < 2027:
+        coordinator.apply_tariff_update()
+
+    await coordinator.async_refresh()
 
     # Listen for source sensor state changes
     entry.async_on_unload(
@@ -120,6 +128,25 @@ class EcopowerDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def register_number_entity(self, param_key: str, entity) -> None:
         """Register a number entity for parameter access."""
         self._number_entities[param_key] = entity
+
+    def apply_tariff_update(self) -> None:
+        """Migrate the effective rates once, before registering option listeners."""
+        options = dict(self.config_entry.options)
+        options.update({
+            key: entity.native_value
+            for key, entity in self._number_entities.items()
+            if entity.native_value is not None
+        })
+        updates = tariff_updates(options)
+        for key, value in updates.items():
+            entity = self._number_entities.get(key)
+            if entity is not None:
+                entity.apply_tariff_default(value)
+        self.hass.config_entries.async_update_entry(
+            self.config_entry,
+            data={**self.config_entry.data, CONF_TARIFF_YEAR: 2027},
+            options={**options, **updates},
+        )
 
     def _get_cost_parameters(self) -> CostParameters:
         """Get current cost parameters from number entities or config."""

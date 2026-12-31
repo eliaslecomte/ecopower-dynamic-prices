@@ -115,6 +115,12 @@ class EcopowerCostNumber(RestoreNumber):
                 "Restored %s to %s", self._param_key, self._attr_native_value
             )
 
+    def apply_tariff_default(self, value: float) -> None:
+        """Update a migrated rate before the coordinator refreshes the group."""
+        self._attr_native_value = value
+        if self.hass is not None:
+            self.async_write_ha_state()
+
     async def async_set_native_value(self, value: float) -> None:
         """Update the current value."""
         self._attr_native_value = value
