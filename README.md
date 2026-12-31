@@ -364,22 +364,27 @@ All cost parameters can be adjusted at runtime via number entities.
 | Entity | Default | Description |
 | ------ | ------- | ----------- |
 | `number.<name>_consumption_multiplier` | 1.02 | Ecopower margin on market price |
-| `number.<name>_ecopower_tariff` | 0.004 €/kWh | Ecopower administrative cost |
+| `number.<name>_ecopower_tariff` | 0.01892 €/kWh | Includes GSC and WKK |
 | `number.<name>_injection_multiplier` | 0.98 | Ecopower margin on injection |
-| `number.<name>_injection_deduction` | 0.015 €/kWh | Ecopower injection fee |
+| `number.<name>_injection_deduction` | 0.014 €/kWh | Ecopower injection fee |
 
 **Belgian Energy Costs:**
 
 | Entity | Default | Description |
 | ------ | ------- | ----------- |
-| `number.<name>_gsc_groene_stroom` | 0.011 €/kWh | Green electricity certificates |
-| `number.<name>_wkk` | 0.0039 €/kWh | CHP certificates |
+| `number.<name>_gsc_groene_stroom` | 0 €/kWh | Green electricity certificates |
+| `number.<name>_wkk` | 0 €/kWh | CHP certificates |
 | `number.<name>_afname_tarief` | 0.0589 €/kWh | Distribution network tariff |
 | `number.<name>_bijdrage_energie` | 0.0019 €/kWh | Energy contribution fee |
 | `number.<name>_bijzondere_accijns` | 0.0475 €/kWh | Special excise tax |
 | `number.<name>_btw_vat_rate` | 6 % | VAT percentage |
 
 ## Price Formulas
+
+From [1 January 2027](https://ecopower.be/nieuws/lichte-aanpassing-prijsformules-nauwelijks-impact-op-de-prijs), Ecopower includes GSC and WKK in its Dynamische Burgerstroom rate.
+With market prices in €/kWh, consumption starts at `1.02 × market_price + 0.01892` before grid charges, taxes and VAT. Injection pays `0.98 × market_price − 0.014`.
+
+On upgrade, the integration updates the old supplier and certificate rates together if all three match the previous tariff. If you customized any of them, check all three to avoid counting certificates twice. The injection deduction updates independently if it was €0.015/kWh.
 
 ### Consumption Price
 

@@ -23,6 +23,7 @@ from .const import (
     CONF_INJECTION_MULTIPLIER,
     CONF_SOURCE_ENTITY,
     CONF_SOURCE_TYPE,
+    CONF_TARIFF_YEAR,
     CONF_SUPPLIER_COST,
     CONF_VAT_RATE,
     DEFAULT_CHP_CERTIFICATES,
@@ -194,6 +195,7 @@ class EcopowerDynamicPricesConfigFlow(
                 data={
                     CONF_SOURCE_ENTITY: self._source_entity_id,
                     CONF_SOURCE_TYPE: self._source_type,
+                    CONF_TARIFF_YEAR: 2027,
                 },
                 options=user_input,
             )

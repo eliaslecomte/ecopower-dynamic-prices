@@ -28,6 +28,24 @@ from .const import (
 from .parsers import ParsedPriceData, PriceEntry
 
 
+def tariff_updates(values: dict[str, float]) -> dict[str, float]:
+    """Replace legacy defaults, keeping custom certificate bundles intact."""
+    updates = {}
+    if (
+        values.get(CONF_SUPPLIER_COST, 0.004) == 0.004
+        and values.get(CONF_GREEN_CERTIFICATES, 0.011) == 0.011
+        and values.get(CONF_CHP_CERTIFICATES, 0.0039) in (0.0039, 0.00392)
+    ):
+        updates.update({
+            CONF_SUPPLIER_COST: DEFAULT_SUPPLIER_COST,
+            CONF_GREEN_CERTIFICATES: DEFAULT_GREEN_CERTIFICATES,
+            CONF_CHP_CERTIFICATES: DEFAULT_CHP_CERTIFICATES,
+        })
+    if values.get(CONF_INJECTION_DEDUCTION, 0.015) == 0.015:
+        updates[CONF_INJECTION_DEDUCTION] = DEFAULT_INJECTION_DEDUCTION
+    return updates
+
+
 @dataclass
 class CostParameters:
     """Container for all cost parameters."""

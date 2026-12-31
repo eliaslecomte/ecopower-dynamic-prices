@@ -5,6 +5,7 @@ from typing import Final
 DOMAIN: Final = "ecopower_dynamic_prices"
 
 # Configuration keys
+CONF_TARIFF_YEAR: Final = "tariff_year"
 CONF_SOURCE_ENTITY: Final = "source_entity_id"
 CONF_SOURCE_TYPE: Final = "source_type"
 
@@ -28,13 +29,13 @@ CONF_VAT_RATE: Final = "vat_rate"
 
 # Default values - Ecopower-specific
 DEFAULT_CONSUMPTION_MULTIPLIER: Final = 1.02  # 2% Ecopower margin
-DEFAULT_SUPPLIER_COST: Final = 0.004  # €/kWh Ecopower admin cost
+DEFAULT_SUPPLIER_COST: Final = 0.01892  # €/kWh including GSC and WKK
 DEFAULT_INJECTION_MULTIPLIER: Final = 0.98  # 2% Ecopower margin
-DEFAULT_INJECTION_DEDUCTION: Final = 0.015  # €/kWh Ecopower fee
+DEFAULT_INJECTION_DEDUCTION: Final = 0.014  # €/kWh Ecopower fee
 
 # Default values - Belgian energy costs
-DEFAULT_GREEN_CERTIFICATES: Final = 0.011  # €/kWh GSC (Groene Stroom Certificaten)
-DEFAULT_CHP_CERTIFICATES: Final = 0.0039  # €/kWh WKK (Warmte-Kracht Koppeling)
+DEFAULT_GREEN_CERTIFICATES: Final = 0.0  # €/kWh GSC (Groene Stroom Certificaten)
+DEFAULT_CHP_CERTIFICATES: Final = 0.0  # €/kWh WKK (Warmte-Kracht Koppeling)
 DEFAULT_DISTRIBUTION_COST: Final = 0.0589  # €/kWh Afname Tarief
 DEFAULT_ENERGY_CONTRIBUTION: Final = 0.0019  # €/kWh Bijdrage op Energie
 DEFAULT_EXCISE_TAX: Final = 0.0475  # €/kWh Bijzondere Accijns
@@ -56,7 +57,7 @@ NUMBER_ENTITIES: Final = {
         "name": "Ecopower Tariff",
         "min": 0.0,
         "max": 0.1,
-        "step": 0.0001,
+        "step": 0.00001,
         "unit": "€/kWh",
         "default": DEFAULT_SUPPLIER_COST,
         "icon": "mdi:currency-eur",
